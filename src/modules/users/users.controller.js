@@ -76,7 +76,8 @@ const updateStaffRole = async (req, res, next) => {
 
         const user = await usersService.updateStaffRole(
             req.params.id,
-            role
+            role,
+            req.user.id
         );
 
         return res.status(200).json({
