@@ -3,6 +3,7 @@ const authRoutes = require('./modules/auth/auth.routes');
 const usersRoutes = require('./modules/users/users.routes');
 const errorHandler = require('./middlewares/error.middleware');
 const productsRoutes = require('./modules/products/products.routes');
+const categoriesRoutes = require('./modules/categories/categories.routes');
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.get('/', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/products', productsRoutes);
+app.use('/api/categories', categoriesRoutes);
 
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });
