@@ -6,6 +6,8 @@ const productsRoutes = require('./modules/products/products.routes');
 const categoriesRoutes = require('./modules/categories/categories.routes');
 const inventoryRoutes = require('./modules/inventory/inventory.routes');
 const reportsRoutes = require('./modules/reports/reports.routes');
+const suppliersRoutes = require('./modules/suppliers/suppliers.routes');
+
 
 const app = express();
 
@@ -21,6 +23,7 @@ app.use('/api/products', productsRoutes);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/reports', reportsRoutes);
+app.use('/api/suppliers', suppliersRoutes);
 
 app.use((req, res) => {
     res.status(404).json({ message: 'Route not found' });
